@@ -166,7 +166,8 @@ fvm flutter pub get
 
 #### 5.7.1. （参考）追加したライブラリ
 
-- [Internationalizing Flutter apps](https://docs.flutter.dev/ui/internationalization#add-your-own-localized-messages)
+- 国際化
+    - [Internationalizing Flutter apps](https://docs.flutter.dev/ui/internationalization#add-your-own-localized-messages)
     - [flutter_localizations](https://pub.dev/packages/flutter_localizations)
     - [intl](https://pub.dev/packages/intl)
 
@@ -180,16 +181,21 @@ fvm flutter pub add flutter_localizations:"{sdk: flutter}" intl:any
 fvm flutter pub add go_router
 ```
 
-- [Riverpod](https://pub.dev/packages/flutter_riverpod)
+- Riverpod
+    - [Riverpod Getting Started](https://riverpod.dev/docs/introduction/getting_started)
+        - [Riverpod](https://pub.dev/packages/riverpod)
+        - [Flutter Riverpod](https://pub.dev/packages/flutter_riverpod)
+        - [Riverpod Generator](https://pub.dev/packages/riverpod_generator)
+        - [Riverpod Lint](https://pub.dev/packages/riverpod_lint)
+
 
 ```sh
-fvm flutter pub add flutter_riverpod riverpod_annotation
-```
+fvm flutter pub add flutter_riverpod
+fvm flutter pub add riverpod_annotation
+fvm flutter pub add dev:riverpod_generator
 
-- [Riverpod Generator and Lint](https://pub.dev/packages/riverpod_generator)
-
-```sh
-fvm flutter pub add --dev riverpod_generator riverpod_lint
+# build_runnerも必要なのでインストール
+fvm flutter pub add dev:build_runner
 ```
 
 - [http](https://pub.dev/packages/http)
@@ -202,15 +208,7 @@ fvm flutter pub add http
 
 ```sh
 fvm flutter pub add json_annotation
-fvm flutter pub add --dev json_serializable
-```
-
-- [build_runner](https://pub.dev/packages/build_runner)
-
-```sh
-fvm flutter pub add --dev build_runner
-```
-
+fvm flutter pub add dev:json_serializable
 ```
 
 
