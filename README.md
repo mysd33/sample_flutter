@@ -54,7 +54,14 @@ stateDiagram
 ## 4. サンプルAPの動作確認方法
 - 後述の[事前準備](#5-事前準備)で開発環境を整備から開始してください。Android Studioを使用して、Androidアプリとして起動する場合で説明します。
 
-- Android StudioのDevice Managerを使用して、エミュレータを起動する。
+- （初回のみ）Android StudioのDevice Managerを使用してエミュレータを作成する。
+    - Device Managerの画面で「Create virtual device...」ボタンをクリック
+    - 作成するエミュレータのデバイスを選択し、「Next」ボタンをクリック
+    - エミュレータの設定を確認し、「Finish」ボタンをクリック
+
+- Android StudioのDevice Managerを使用して、エミュレータを起動する。 
+
+- エミュレータの Settings → System → Languages & region で、「Add a language」から日本語を追加して優先言語に変更
 
 ![Device Manager](docs/img/device_manager.jpg)
 
@@ -88,7 +95,9 @@ stateDiagram
 
 - Android Studioを起動すると、「Android Studio Setup Wizard」という画面が表示されるので、画面の指示に従ってセットアップを完了する。
 
-- Android Studioの「SDK Manager」からAndroid SDKをインストールする。
+- Android Studioの「SDK Manager」を開き、「SDK Platforms」タブでAndroid SDKがインストールされなければ、インストールする。
+
+- Android Studioの「SDK Manager」を開き、「SDK Tools」タブで「Android SDK Command-line Tools (latest)」をインストールする。
 
 - Android Studioの「Plugins」からFlutterプラグインをインストールする。
 
@@ -126,7 +135,7 @@ git config core.ignorecase false
 
 ### 5.6. flutter doctorの実行
 
-- Android Studioのセットアップが完了したら、ターミナルを開き、以下のコマンドを実行してFlutterの環境が正しく整備されているか確認し、FlutterやAndroid toolchain関連で不足のツールがあればインストールする。
+- Android Studioのセットアップが完了したら、ターミナルを開き、以下のコマンドを実行してFlutterの環境が正しく整備されているか確認し、FlutterやAndroid toolchain関連で不足のツールがあればインストールする。ライセンスの同意に関する内容が表示された場合は、指示に従って同意する。
     - 以下では、Visual Studioが「×」になっているが、Windowsアプリの開発は行わないため問題ない。
 
 ```sh
@@ -144,12 +153,12 @@ Doctor summary (to see all details, run flutter doctor -v):
       Please install the "Desktop development with C++" workload, including all of its default components
 [✓] Connected device (4 available)
 [✓] Network resources
-
 ```
 
 ### 5.7. 各種ライブラリインストール
 - このプロジェクトで使用するFlutterの各種ライブラリは、[pubspec.yaml](pubspec.yaml)に記載されている。
 - 以下のコマンドで、必要なライブラリをインストールすることができる。
+    - もしくは、Android Studioの「Pub get」ボタンを押してもライブラリをインストールすることができる。
 
 ```sh
 fvm flutter pub get
@@ -157,7 +166,52 @@ fvm flutter pub get
 
 #### 5.7.1. （参考）追加したライブラリ
 
-- TBD
+- [Internationalizing Flutter apps](https://docs.flutter.dev/ui/internationalization#add-your-own-localized-messages)
+    - [flutter_localizations](https://pub.dev/packages/flutter_localizations)
+    - [intl](https://pub.dev/packages/intl)
+
+```sh
+fvm flutter pub add flutter_localizations:"{sdk: flutter}" intl:any
+```
+
+- [go_router](https://pub.dev/packages/go_router)
+
+```sh
+fvm flutter pub add go_router
+```
+
+- [Riverpod](https://pub.dev/packages/flutter_riverpod)
+
+```sh
+fvm flutter pub add flutter_riverpod riverpod_annotation
+```
+
+- [Riverpod Generator and Lint](https://pub.dev/packages/riverpod_generator)
+
+```sh
+fvm flutter pub add --dev riverpod_generator riverpod_lint
+```
+
+- [http](https://pub.dev/packages/http)
+
+```sh
+fvm flutter pub add http
+```
+
+- [json_serializable](https://pub.dev/packages/json_serializable)
+
+```sh
+fvm flutter pub add json_annotation
+fvm flutter pub add --dev json_serializable
+```
+
+- [build_runner](https://pub.dev/packages/build_runner)
+
+```sh
+fvm flutter pub add --dev build_runner
+```
+
+```
 
 
 ## 6. ソフトウェアフレームワーク
@@ -167,11 +221,13 @@ fvm flutter pub get
 
 | 機能         | 機能概要と実現方式 | 拡張実装 | 拡張実装の格納モジュール |
 |------------|-----------|------|--------------|
-| ページ生成      | TBD       | -    | -            |
-| 入力チェック     | TBD       | ○    | TBD          |
-| 画面遷移制御     | TBD       | -    | -            |
-| HTTPクライアント | TBD       | ○    | TBD          |
+| ページ生成      | Flutter（のWidgetおよびElement）を使用してページを生成する。  | -    | -            |
+| 入力チェック     | （仮）FormやTextFormFieldといったウィジェットがもつバリデーション機能を利用して入力チェックを行う。      | ○    | TBD          |
+| 画面遷移制御     | go_routerおよびNavigator2.0を使用して画面遷移を制御する       | -    | -            |
+| 画面状態管理     | Riverpodを使用し、画面の入出力に関する状態を管理する | ○    | TBD          |
+| HTTPクライアント | httpパッケージを使用してHTTPリクエストを行う。     | ○    | TBD          |
 | ロギング       | TBD       | -    | -            |
 | エラー（例外）    | TBD       | ○    | TBD          |
-| 集約例外ハンドリング | TBD       | ○    | TBD          |
-| メッセージ管理    | TBD       | ○    | TBD          |
+| 集約例外ハンドリング | （仮）Flutter自身がトリガするコールバックで発生さした例外はFlutterError.onErrorで、それ以外の例外はPlatformDispatcher.instance.onErrorでハンドリングするための汎用的なAPIを提供する。  | ○    | TBD          |
+| 国際化 | flutter_localizationsを使用して日本語対応したメッセージを管理する。<br>intlパッケージを使用し日本の日付フォーマットに対応する。  | -    | -          |
+| DI          | Riverpodを使用して依存性注入を行う。 | -    | -            |

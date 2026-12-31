@@ -1,0 +1,7 @@
+{
+    "title": "Todo管理アプリ",
+    "@title": {
+        "description": "The title of the application",
+        "type": "text"
+    }
+}
