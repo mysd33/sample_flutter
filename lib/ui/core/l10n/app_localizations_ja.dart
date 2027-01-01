@@ -11,4 +11,13 @@ class AppLocalizationsJa extends AppLocalizations {
 
   @override
   String get title => 'Todo管理アプリ';
+
+  @override
+  String get userId => 'ユーザID';
+
+  @override
+  String get password => 'パスワード';
+
+  @override
+  String get login => 'ログイン';
 }

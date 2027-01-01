@@ -96,6 +96,24 @@ abstract class AppLocalizations {
   /// In ja, this message translates to:
   /// **'Todo管理アプリ'**
   String get title;
+
+  /// The user ID
+  ///
+  /// In ja, this message translates to:
+  /// **'ユーザID'**
+  String get userId;
+
+  /// The password
+  ///
+  /// In ja, this message translates to:
+  /// **'パスワード'**
+  String get password;
+
+  /// The label name of the login button
+  ///
+  /// In ja, this message translates to:
+  /// **'ログイン'**
+  String get login;
 }
 
 class _AppLocalizationsDelegate

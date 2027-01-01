@@ -246,6 +246,12 @@ fvm flutter pub add json_annotation
 fvm flutter pub add dev:json_serializable
 ```
 
+- [logger](https://pub.dev/packages/logger)
+
+```sh
+fvm flutter pub add logger
+```
+
 
 ## 6. ソフトウェアフレームワーク
 
@@ -259,7 +265,7 @@ fvm flutter pub add dev:json_serializable
 | 画面遷移制御     | go_routerおよびNavigator2.0を使用して画面遷移を制御する       | -    | -            |
 | 画面状態管理     | Riverpodを使用し、画面の入出力に関する状態を管理する | ○    | TBD          |
 | HTTPクライアント | httpパッケージを使用してHTTPリクエストを行う。     | ○    | TBD          |
-| ロギング       | TBD       | -    | -            |
+| ロギング       | loggerパッケージを使用してログを出力する。       | -    | -            |
 | エラー（例外）    | TBD       | ○    | TBD          |
 | 集約例外ハンドリング | （仮）Flutter自身がトリガするコールバックで発生さした例外はFlutterError.onErrorで、それ以外の例外はPlatformDispatcher.instance.onErrorでハンドリングするための汎用的なAPIを提供する。  | ○    | TBD          |
 | 国際化 | flutter_localizationsを使用して日本語対応したメッセージを管理する。<br>intlパッケージを使用し日本の日付フォーマットに対応する。  | -    | -          |

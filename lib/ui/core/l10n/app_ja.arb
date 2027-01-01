@@ -3,5 +3,20 @@
     "@title": {
         "description": "The title of the application",
         "type": "text"
+    },
+    "userId": "ユーザID",
+    "@userId": {
+        "description": "The user ID",
+        "type": "text"
+    },
+    "password": "パスワード",
+    "@password": {
+        "description": "The password",
+        "type": "text"
+    },
+    "login": "ログイン",
+    "@login": {
+        "description": "The label name of the login button",
+        "type": "text"
     }
 }
