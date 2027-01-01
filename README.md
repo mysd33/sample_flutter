@@ -112,8 +112,13 @@ cd sample_flutter
 fvm install
 ```
 
+!!! note
+    [.fvmrc](.fvmrc)を使用して、プロジェクトで使用するFlutterのバージョンを指定しています。  
+    なお、国際化の機能に関する問題があるため、Flutter 3.50.2以降を使用しています。  
+    [Apps that use gen-l10n](https://docs.flutter.dev/release/breaking-changes/material-ui-and-cupertino-ui#apps-that-use-gen-l10n)
+
 - Android Studioの「File」メニューから「Settings」を開き、「Languages & Frameworks」→「Flutter」を選択し、Flutter SDKのパスをfvmでインストールしたものに設定する。
-    - (例) `C:\Users\{ユーザ名}\fvm\versions\3.50.1`
+    - (例) `C:\Users\{ユーザ名}\fvm\versions\3.50.4`
 
 ### 5.5. gitの設定
 - 小文字と大文字を誤ったファイル名を後で変更するときに、gitのデフォルトでは、大文字と小文字を区別しないので、gitの設定を変更しておかないと、import文のファイル名が変更されているのに、gitサーバ上のファイル名が大文字のままといった問題が発生しうる。
@@ -171,9 +176,35 @@ fvm flutter pub get
     - [flutter_localizations](https://pub.dev/packages/flutter_localizations)
     - [intl](https://pub.dev/packages/intl)
 
-```sh
-fvm flutter pub add flutter_localizations:"{sdk: flutter}" intl:any
-```
+        ```sh
+        fvm flutter pub add flutter_localizations:"{sdk: flutter}" intl:any
+        ```
+
+    - `pubspec.yaml`に追記
+
+        ```yaml
+        flutter:
+          generate: true # Add this line
+        ```
+
+    - `l10n.yaml`を作成
+
+        ```yaml
+        arb-dir: lib/ui/l10n
+        template-arb-file: app_en.arb
+        output-localization-file: app_localizations.dart
+        ```
+    - [app_ja.arb](lib/ui/l10n/app_ja.arb)を作成し、日本語のローカライズメッセージを記述する。
+
+    - 以下のコマンドを実行してコード生成する
+
+        ```sh    
+        fvm flutter gen-l10n
+
+        # 以下のコマンド実行時にも自動生成される
+        fvm flutter pub get 
+        ```
+  
 
 - [go_router](https://pub.dev/packages/go_router)
 

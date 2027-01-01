@@ -1,5 +1,5 @@
 import 'package:material_ui/material_ui.dart';
-import 'l10n/app_localizations.dart';
+import 'package:sample_flutter/ui/l10n/app_localizations.dart';
 
 void main() {
   runApp(const MyApp());
@@ -14,10 +14,13 @@ class MyApp extends StatelessWidget {
   Widget build(BuildContext context) {
     return MaterialApp(
       onGenerateTitle: (BuildContext context) => AppLocalizations.of(context)!.title,
-      localizationsDelegates: const [
-        AppLocalizations.delegate,
-        ...GlobalMaterialLocalizations.delegates,
-      ],
+      localizationsDelegates: AppLocalizations.localizationsDelegates,
+      // Flutter 3.50.0、3.50.1の場合は、以下の記載で回避要
+      // https://docs.flutter.dev/release/breaking-changes/material-ui-and-cupertino-ui#apps-that-use-gen-l10n
+      //localizationsDelegates: const [
+      //  AppLocalizations.delegate,
+      //  ...GlobalMaterialLocalizations.delegates,
+      //],
       supportedLocales: AppLocalizations.supportedLocales,
       theme: ThemeData(
         // This is the theme of your application.
