@@ -12,7 +12,10 @@
 - Flutterの推奨のアーキテクチャである、[MVVM(Model-View-ViewModel)パターン](https://docs.flutter.dev/app-architecture/guide)を採用した実装とします。
 
 
-- TBD: アーキテクチャ概要図
+![アーキテクチャ概要図](docs/img/mvvm.png)
+
+
+- プロジェクト構成もFlutterが提供しているMVVMパターンに沿った[サンプルAPのプロジェクト構成](https://docs.flutter.dev/app-architecture/case-study#package-structure)をもとにしています。
 
 
 ## 2. 画面一覧
@@ -74,9 +77,10 @@ stateDiagram
 
 - Flutterの開発環境を整備する必要がある
 
-### 5.1. Amazon Correttoのインストール
+### 5.1. Amazon Corretto 25のインストール
 
-- [Amazon Corretto](https://aws.amazon.com/jp/corretto)のインストーラをダウンロードしてインストールする。
+- [Amazon Corretto 25](https://docs.aws.amazon.com/corretto/latest/corretto-25-ug/downloads-list.html)のインストーラをダウンロードしてインストールする。
+
 
 ### 5.2. fvmとFlutterのインストール
 
@@ -194,7 +198,7 @@ fvm flutter pub get
         template-arb-file: app_en.arb
         output-localization-file: app_localizations.dart
         ```
-    - [app_ja.arb](lib/ui/l10n/app_ja.arb)を作成し、日本語のローカライズメッセージを記述する。
+    - [app_ja.arb](lib/ui/core/l10n/app_ja.arb)を作成し、日本語のローカライズメッセージを記述する。
 
     - 以下のコマンドを実行してコード生成する
 
