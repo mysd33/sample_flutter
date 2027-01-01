@@ -4,6 +4,11 @@
         "description": "The title of the application",
         "type": "text"
     },
+    "menu_title": "Todo管理アプリ メニュー",
+    "@menu_title": {
+        "description": "The title of the menu screen",
+        "type": "text"
+    },
     "userId": "ユーザID",
     "@userId": {
         "description": "The user ID",
@@ -19,7 +24,6 @@
         "description": "The label name of the login button",
         "type": "text"
     },
-
     "validation_required": "{label}は必須です。",
     "@validation_required": {
         "description": "Validation message for required fields",

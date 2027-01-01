@@ -227,14 +227,24 @@ fvm flutter pub add go_router
         - [Riverpod Lint](https://pub.dev/packages/riverpod_lint)
 
 
-```sh
-fvm flutter pub add flutter_riverpod
-fvm flutter pub add riverpod_annotation
-fvm flutter pub add dev:riverpod_generator
+    ```sh
+    fvm flutter pub add flutter_riverpod
+    fvm flutter pub add riverpod_annotation
+    fvm flutter pub add dev:riverpod_generator
 
-# build_runnerも必要なのでインストール
-fvm flutter pub add dev:build_runner
-```
+    # build_runnerも必要なのでインストール
+    fvm flutter pub add dev:build_runner
+    ```
+
+    - コード生成を実行するときのコマンド
+
+    ```sh 
+    # 監視モードでコード生成を継続する
+    fvm dart run build_runner watch
+    # 1回だけコード生成を実行する場合は以下のコマンドを使用
+    fvm dart run build_runner build
+    ```
+
 
 - [http](https://pub.dev/packages/http)
 
@@ -271,5 +281,5 @@ fvm flutter pub add logger
 | ロギング       | loggerパッケージを使用してログを出力する。       | -    | -            |
 | エラー（例外）    | TBD       | ○    | TBD          |
 | 集約例外ハンドリング | （仮）Flutter自身がトリガするコールバックで発生さした例外はFlutterError.onErrorで、それ以外の例外はPlatformDispatcher.instance.onErrorでハンドリングするための汎用的なAPIを提供する。  | ○    | TBD          |
-| 国際化 | flutter_localizationsを使用して日本語対応したメッセージを管理する。<br>intlパッケージを使用し日本の日付フォーマットに対応する。  | -    | -          |
+| メッセージ管理・国際化 | flutter_localizationsを使用して日本語対応したメッセージを管理する。<br>intlパッケージを使用し日本の日付フォーマットに対応する。  | -    | -          |
 | DI          | Riverpodを使用して依存性注入を行う。 | -    | -            |

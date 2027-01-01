@@ -97,6 +97,12 @@ abstract class AppLocalizations {
   /// **'Todo管理アプリ'**
   String get title;
 
+  /// The title of the menu screen
+  ///
+  /// In ja, this message translates to:
+  /// **'Todo管理アプリ メニュー'**
+  String get menu_title;
+
   /// The user ID
   ///
   /// In ja, this message translates to:
