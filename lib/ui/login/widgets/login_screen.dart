@@ -32,9 +32,9 @@ class _LoginScreenState extends ConsumerState<LoginScreen> {
 
     // ログイン成功時のイベント処理
     ref.listen(loginViewModelProvider, ((previous, next) {
-      // TODO: ステータスの確認
+      // TODO: ステータスの判定ロジックの見直し
       if (previous?.isLoading == true && next.hasValue) {
-        context.go(Routes.menu);
+        context.push(Routes.menu);
       }
     }));
 

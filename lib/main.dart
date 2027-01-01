@@ -1,11 +1,19 @@
-import 'package:material_ui/material_ui.dart';
+import 'package:flutter/foundation.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
+import 'package:material_ui/material_ui.dart';
+import 'package:sample_flutter/config/dependencies.dart';
+import 'package:sample_flutter/data/repositories/user/user_repository_stub.dart';
 import 'package:sample_flutter/routing/router.dart';
 import 'package:sample_flutter/ui/core/l10n/app_localizations.dart';
 
 void main() {
   runApp(
-    const ProviderScope(
+    ProviderScope(
+      overrides: [
+        // TODO: 開発時のみスタブに差し替えするように定義を切り出す
+        if (kDebugMode)
+          userRepositoryProvider.overrideWith((ref) => StubUserRepository()),
+      ],
       child: MyApp(),
     ),
   );
@@ -19,7 +27,8 @@ class MyApp extends StatelessWidget {
   Widget build(BuildContext context) {
     return MaterialApp.router(
       routerConfig: router(),
-      onGenerateTitle: (BuildContext context) => AppLocalizations.of(context)!.title,
+      onGenerateTitle: (BuildContext context) =>
+          AppLocalizations.of(context)!.title,
       localizationsDelegates: AppLocalizations.localizationsDelegates,
       // Flutter 3.50.0、3.50.1の場合は、以下の記載で回避要
       // https://docs.flutter.dev/release/breaking-changes/material-ui-and-cupertino-ui#apps-that-use-gen-l10n
@@ -46,7 +55,6 @@ class MyApp extends StatelessWidget {
         // tested with just a hot reload.
         colorScheme: .fromSeed(seedColor: Colors.deepPurple),
       ),
-
     );
   }
 }
