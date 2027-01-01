@@ -114,6 +114,12 @@ abstract class AppLocalizations {
   /// In ja, this message translates to:
   /// **'ログイン'**
   String get login;
+
+  /// Validation message for required fields
+  ///
+  /// In ja, this message translates to:
+  /// **'{label}は必須です。'**
+  String validation_required(String label);
 }
 
 class _AppLocalizationsDelegate

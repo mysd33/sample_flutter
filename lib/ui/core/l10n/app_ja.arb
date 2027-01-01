@@ -18,5 +18,16 @@
     "@login": {
         "description": "The label name of the login button",
         "type": "text"
+    },
+
+    "validation_required": "{label}は必須です。",
+    "@validation_required": {
+        "description": "Validation message for required fields",
+        "type": "text",
+        "placeholders": {
+            "label": {
+                "type": "String"
+            }
+        }
     }
 }

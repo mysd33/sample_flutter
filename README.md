@@ -64,7 +64,10 @@ stateDiagram
 
 - Android StudioのDevice Managerを使用して、エミュレータを起動する。 
 
-- エミュレータの Settings → System → Languages & region で、「Add a language」から日本語を追加して優先言語に変更
+- エミュレータの 「Settings」 → 「System」 → 「Languages & region」 で、「Add a language」から日本語を追加して優先言語に変更
+
+- エミュレータの 「Settings」 → 「System」 → 「Keyboard」 → 「Keyboard app」 → 「Gboard」 → 「Languages」 から、「キーボードの追加」を選択し、日本語を追加する。
+
 
 ![Device Manager](docs/img/device_manager.jpg)
 

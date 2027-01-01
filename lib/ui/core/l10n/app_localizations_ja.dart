@@ -20,4 +20,9 @@ class AppLocalizationsJa extends AppLocalizations {
 
   @override
   String get login => 'ログイン';
+
+  @override
+  String validation_required(String label) {
+    return '$labelは必須です。';
+  }
 }
