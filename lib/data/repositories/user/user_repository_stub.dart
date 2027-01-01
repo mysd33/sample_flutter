@@ -1,19 +1,29 @@
 import 'package:logger/logger.dart';
 import 'package:sample_flutter/data/repositories/user/user_repository.dart';
+import 'package:sample_flutter/data/services/local/local_data_service.dart';
 import 'package:sample_flutter/domain/models/user/user.dart';
 
 class StubUserRepository implements UserRepository {
+  StubUserRepository(this._localDataService);
+
+  final LocalDataService _localDataService;
+
   final _logger = Logger();
 
   @override
-  Future<User> authenticate({
+  Future<User?> authenticate({
     required String userId,
     required String password,
   }) async {
-    // TODO: ダミーの遅延処理
-    await Future.delayed(const Duration(seconds: 1));
-    // TODO: UserRepositoryの呼び出し
-    _logger.d("ログイン処理完了: userId $userId, password $password");
-    return User(id: userId, name: '山田太郎');
+    _logger.d("ログイン処理: userId $userId, password $password");
+    final user = await _localDataService.findOne(userId);
+    if (user == null) {
+      return null;
+    }
+    // TODO: パスワード誤りの場合、認証エラーをスローするように修正
+    if (user.password != password) {
+      return null;
+    }
+    return user;
   }
 }

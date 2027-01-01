@@ -1,5 +1,6 @@
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
+import 'package:logger/logger.dart';
 import 'package:material_ui/material_ui.dart';
 import 'package:sample_flutter/routing/routes.dart';
 import 'package:sample_flutter/ui/core/l10n/app_localizations.dart';
@@ -18,6 +19,8 @@ class _LoginScreenState extends ConsumerState<LoginScreen> {
   final _formKey = GlobalKey<FormState>();
   final _userIdTextEditingController = TextEditingController();
   final _passwordTextEditingController = TextEditingController();
+  final _logger = Logger();
+  String? _errorMessage;
 
   @override
   void dispose() {
@@ -30,11 +33,18 @@ class _LoginScreenState extends ConsumerState<LoginScreen> {
   Widget build(BuildContext context) {
     final loginState = ref.watch(loginViewModelProvider);
 
-    // ログイン成功時のイベント処理
     ref.listen(loginViewModelProvider, ((previous, next) {
-      // TODO: ステータスの判定ロジックの見直し
+      // ログイン成功時にメニュー画面へ遷移
       if (previous?.isLoading == true && next.hasValue) {
-        context.push(Routes.menu);
+        // TODO: ログインエラーのハンドリング見直し
+        if (next.value != null) {
+          context.push(Routes.menu);
+        } else {
+          _logger.w('ログインエラー');
+          setState(() {
+            _errorMessage = AppLocalizations.of(context)!.authentication_error;
+          });
+        }
       }
     }));
 
@@ -75,6 +85,16 @@ class _LoginScreenState extends ConsumerState<LoginScreen> {
                 return null;
               },
             ),
+            SizedBox(
+              height: 24,
+              child: Align(
+                alignment: Alignment.centerLeft,
+                child: Text(
+                  _errorMessage ?? '',
+                  style: TextStyle(color: Theme.of(context).colorScheme.error),
+                ),
+              ),
+            ),
             ElevatedButton(
               onPressed: loginState.isLoading
                   ? null
@@ -83,6 +103,9 @@ class _LoginScreenState extends ConsumerState<LoginScreen> {
                       if (!formState.validate()) {
                         return;
                       }
+                      setState(() {
+                        _errorMessage = null;
+                      });
                       ref
                           .read(loginViewModelProvider.notifier)
                           .login(

@@ -53,3 +53,49 @@ final class UserRepositoryProvider
 }
 
 String _$userRepositoryHash() => r'004de2c4bc2d466e8d1560a01444f1f0f4948fb4';
+
+@ProviderFor(localDataService)
+final localDataServiceProvider = LocalDataServiceProvider._();
+
+final class LocalDataServiceProvider
+    extends
+        $FunctionalProvider<
+          LocalDataService,
+          LocalDataService,
+          LocalDataService
+        >
+    with $Provider<LocalDataService> {
+  LocalDataServiceProvider._()
+    : super(
+        from: null,
+        argument: null,
+        retry: null,
+        name: r'localDataServiceProvider',
+        isAutoDispose: false,
+        dependencies: null,
+        $allTransitiveDependencies: null,
+      );
+
+  @override
+  String debugGetCreateSourceHash() => _$localDataServiceHash();
+
+  @$internal
+  @override
+  $ProviderElement<LocalDataService> $createElement($ProviderPointer pointer) =>
+      $ProviderElement(pointer);
+
+  @override
+  LocalDataService create(Ref ref) {
+    return localDataService(ref);
+  }
+
+  /// {@macro riverpod.override_with_value}
+  Override overrideWithValue(LocalDataService value) {
+    return $ProviderOverride(
+      origin: this,
+      providerOverride: $SyncValueProvider<LocalDataService>(value),
+    );
+  }
+}
+
+String _$localDataServiceHash() => r'40e8d153cb35855585d12eb500760306f0995882';

@@ -33,5 +33,10 @@
                 "type": "String"
             }
         }
+    },
+    "authentication_error": "ユーザIDまたはパスワードが正しくありません。",
+    "@authentication_error": {
+        "description": "Authentication error message",
+        "type": "text"
     }
 }

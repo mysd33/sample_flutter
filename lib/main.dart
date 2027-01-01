@@ -11,8 +11,11 @@ void main() {
     ProviderScope(
       overrides: [
         // TODO: 開発時のみスタブに差し替えするように定義を切り出す
-        if (kDebugMode)
-          userRepositoryProvider.overrideWith((ref) => StubUserRepository()),
+        if (kDebugMode) ...[
+          userRepositoryProvider.overrideWith(
+            (ref) => StubUserRepository(ref.watch(localDataServiceProvider)),
+          ),
+        ],
       ],
       child: MyApp(),
     ),

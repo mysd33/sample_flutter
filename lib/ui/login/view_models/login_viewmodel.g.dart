@@ -13,7 +13,7 @@ part of 'login_viewmodel.dart';
 final loginViewModelProvider = LoginViewModelProvider._();
 
 final class LoginViewModelProvider
-    extends $AsyncNotifierProvider<LoginViewModel, void> {
+    extends $AsyncNotifierProvider<LoginViewModel, User?> {
   LoginViewModelProvider._()
     : super(
         from: null,
@@ -33,19 +33,19 @@ final class LoginViewModelProvider
   LoginViewModel create() => LoginViewModel();
 }
 
-String _$loginViewModelHash() => r'a21f74b01154645def51cc4a3fe4915d114091c8';
+String _$loginViewModelHash() => r'45ee89659985d451b852551862642d5081ce8171';
 
-abstract class _$LoginViewModel extends $AsyncNotifier<void> {
-  FutureOr<void> build();
+abstract class _$LoginViewModel extends $AsyncNotifier<User?> {
+  FutureOr<User?> build();
   @$mustCallSuper
   @override
   WhenComplete runBuild() {
-    final ref = this.ref as $Ref<AsyncValue<void>, void>;
+    final ref = this.ref as $Ref<AsyncValue<User?>, User?>;
     final element =
         ref.element
             as $ClassProviderElement<
-              AnyNotifier<AsyncValue<void>, void>,
-              AsyncValue<void>,
+              AnyNotifier<AsyncValue<User?>, User?>,
+              AsyncValue<User?>,
               Object?,
               Object?
             >;

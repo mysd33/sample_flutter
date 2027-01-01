@@ -126,6 +126,12 @@ abstract class AppLocalizations {
   /// In ja, this message translates to:
   /// **'{label}は必須です。'**
   String validation_required(String label);
+
+  /// Authentication error message
+  ///
+  /// In ja, this message translates to:
+  /// **'ユーザIDまたはパスワードが正しくありません。'**
+  String get authentication_error;
 }
 
 class _AppLocalizationsDelegate

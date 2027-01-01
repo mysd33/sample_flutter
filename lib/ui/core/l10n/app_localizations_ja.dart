@@ -28,4 +28,7 @@ class AppLocalizationsJa extends AppLocalizations {
   String validation_required(String label) {
     return '$labelは必須です。';
   }
+
+  @override
+  String get authentication_error => 'ユーザIDまたはパスワードが正しくありません。';
 }
