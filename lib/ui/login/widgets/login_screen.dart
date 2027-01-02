@@ -48,76 +48,88 @@ class _LoginScreenState extends ConsumerState<LoginScreen> {
       }
     }));
 
-    // TODO: 画面の入力部品化、テーマの変更
+    // TODO: 画面の入力部品化
     return Scaffold(
       appBar: AppBar(title: Text(AppLocalizations.of(context)!.title)),
-      body: Form(
-        key: _formKey,
-        child: Column(
-          mainAxisAlignment: MainAxisAlignment.center,
-          children: <Widget>[
-            TextFormField(
-              controller: _userIdTextEditingController,
-              decoration: InputDecoration(
-                labelText: AppLocalizations.of(context)!.userId,
+      body: Container(
+        // TODO: マージンの統一方法？
+        margin: const EdgeInsets.only(
+          left: 30,
+          top: 100,
+          right: 30,
+          bottom: 50,
+        ),
+        child: Form(
+          key: _formKey,
+          child: Column(
+            mainAxisAlignment: MainAxisAlignment.center,
+            children: <Widget>[
+              TextFormField(
+                controller: _userIdTextEditingController,
+                decoration: InputDecoration(
+                  labelText: AppLocalizations.of(context)!.userId,
+                ),
+                validator: (value) {
+                  if (value == null || value.isEmpty) {
+                    return AppLocalizations.of(context)!.validation_required(
+                      AppLocalizations.of(context)!.userId,
+                    );
+                  }
+                  return null;
+                },
               ),
-              validator: (value) {
-                if (value == null || value.isEmpty) {
-                  return AppLocalizations.of(
-                    context,
-                  )!.validation_required(AppLocalizations.of(context)!.userId);
-                }
-                return null;
-              },
-            ),
-            TextFormField(
-              controller: _passwordTextEditingController,
-              decoration: InputDecoration(
-                labelText: AppLocalizations.of(context)!.password,
+              const SizedBox(height: 16),
+              TextFormField(
+                controller: _passwordTextEditingController,
+                decoration: InputDecoration(
+                  labelText: AppLocalizations.of(context)!.password,
+                ),
+                obscureText: true,
+                validator: (value) {
+                  if (value == null || value.isEmpty) {
+                    return AppLocalizations.of(context)!.validation_required(
+                      AppLocalizations.of(context)!.password,
+                    );
+                  }
+                  return null;
+                },
               ),
-              obscureText: true,
-              validator: (value) {
-                if (value == null || value.isEmpty) {
-                  return AppLocalizations.of(context)!.validation_required(
-                    AppLocalizations.of(context)!.password,
-                  );
-                }
-                return null;
-              },
-            ),
-            SizedBox(
-              height: 24,
-              child: Align(
-                alignment: Alignment.centerLeft,
-                child: Text(
-                  _errorMessage ?? '',
-                  style: TextStyle(color: Theme.of(context).colorScheme.error),
+              Padding(
+                padding: const EdgeInsets.symmetric(vertical: 8),
+                child: Align(
+                  alignment: Alignment.centerLeft,
+                  child: Text(
+                    _errorMessage ?? '',
+                    style: TextStyle(
+                      color: Theme.of(context).colorScheme.error,
+                    ),
+                  ),
                 ),
               ),
-            ),
-            ElevatedButton(
-              onPressed: loginState.isLoading
-                  ? null
-                  : () {
-                      final formState = _formKey.currentState!;
-                      if (!formState.validate()) {
-                        return;
-                      }
-                      setState(() {
-                        _errorMessage = null;
-                      });
-                      ref
-                          .read(loginViewModelProvider.notifier)
-                          .login(
-                            userId: _userIdTextEditingController.text,
-                            password: _passwordTextEditingController.text,
-                          );
-                    },
-              child: loginState.isLoading
-                  ? CircularProgressIndicator()
-                  : Text(AppLocalizations.of(context)!.login),
-            ),
-          ],
+              ElevatedButton(
+                onPressed: loginState.isLoading
+                    ? null
+                    : () {
+                        final formState = _formKey.currentState!;
+                        if (!formState.validate()) {
+                          return;
+                        }
+                        setState(() {
+                          _errorMessage = null;
+                        });
+                        ref
+                            .read(loginViewModelProvider.notifier)
+                            .login(
+                              userId: _userIdTextEditingController.text,
+                              password: _passwordTextEditingController.text,
+                            );
+                      },
+                child: loginState.isLoading
+                    ? CircularProgressIndicator()
+                    : Text(AppLocalizations.of(context)!.login),
+              ),
+            ],
+          ),
         ),
       ),
     );
