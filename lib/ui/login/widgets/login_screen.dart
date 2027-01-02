@@ -4,6 +4,7 @@ import 'package:logger/logger.dart';
 import 'package:material_ui/material_ui.dart';
 import 'package:sample_flutter/routing/routes.dart';
 import 'package:sample_flutter/ui/core/l10n/app_localizations.dart';
+import 'package:sample_flutter/ui/core/themes/theme.dart';
 import 'package:sample_flutter/ui/core/ui/app_bar.dart';
 import 'package:sample_flutter/ui/login/view_models/login_viewmodel.dart';
 
@@ -52,13 +53,7 @@ class _LoginScreenState extends ConsumerState<LoginScreen> {
     return Scaffold(
       appBar: CustomAppBar(title: AppLocalizations.of(context)!.title),
       body: Container(
-        // TODO: マージンの統一方法？
-        margin: const EdgeInsets.only(
-          left: 30,
-          top: 100,
-          right: 30,
-          bottom: 50,
-        ),
+        margin: Theme.of(context).extension<AppSpacing>()!.pageMargin,
         child: Form(
           key: _formKey,
           child: Column(

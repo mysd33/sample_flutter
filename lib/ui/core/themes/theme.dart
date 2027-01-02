@@ -36,10 +36,9 @@ abstract final class AppTheme {
 
   static const _inputDecorationTheme = InputDecorationTheme(
     border: _inputBorder,
-    enabledBorder: _inputBorder,
-    focusedBorder: _inputBorder,
+    //enabledBorder: _inputBorder,
+    //focusedBorder: _inputBorder,
     hintStyle: TextStyle(
-      // grey3 works for both light and dark themes
       color: AppColors.grey3,
       fontSize: 18.0,
       fontWeight: FontWeight.w400,
@@ -67,5 +66,30 @@ abstract final class AppTheme {
     inputDecorationTheme: _inputDecorationTheme,
     elevatedButtonTheme: _elevatedButtonTheme,
     appBarTheme: _appBarTheme,
+    extensions: const [
+      AppSpacing(
+        pageMargin: EdgeInsets.only(left: 30, top: 100, right: 30, bottom: 50),
+      ),
+    ],
   );
+}
+
+/// マージンの統一
+class AppSpacing extends ThemeExtension<AppSpacing> {
+  const AppSpacing({required this.pageMargin});
+
+  final EdgeInsets pageMargin;
+
+  @override
+  AppSpacing copyWith({EdgeInsets? pageMargin}) {
+    return AppSpacing(pageMargin: pageMargin ?? this.pageMargin);
+  }
+
+  @override
+  AppSpacing lerp(covariant AppSpacing? other, double t) {
+    if (other == null) return this;
+    return AppSpacing(
+      pageMargin: EdgeInsets.lerp(pageMargin, other.pageMargin, t)!,
+    );
+  }
 }
