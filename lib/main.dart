@@ -2,7 +2,6 @@ import 'package:flutter/foundation.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:material_ui/material_ui.dart';
 import 'package:sample_flutter/config/dependencies.dart';
-import 'package:sample_flutter/data/repositories/user/user_repository_stub.dart';
 import 'package:sample_flutter/routing/router.dart';
 import 'package:sample_flutter/ui/core/l10n/app_localizations.dart';
 import 'package:sample_flutter/ui/core/themes/theme.dart';
@@ -11,12 +10,8 @@ void main() {
   runApp(
     ProviderScope(
       overrides: [
-        // TODO: 開発時のみスタブに差し替えするように定義を切り出す
-        if (kDebugMode) ...[
-          userRepositoryProvider.overrideWith(
-            (ref) => StubUserRepository(ref.watch(localDataServiceProvider)),
-          ),
-        ],
+        // 開発時のみスタブに差し替え
+        if (kDebugMode) ...overridesForDevelopment(),
       ],
       child: MyApp(),
     ),

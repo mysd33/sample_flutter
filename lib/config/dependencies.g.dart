@@ -54,6 +54,52 @@ final class UserRepositoryProvider
 
 String _$userRepositoryHash() => r'004de2c4bc2d466e8d1560a01444f1f0f4948fb4';
 
+/// TodoRepository
+
+@ProviderFor(todoRepository)
+final todoRepositoryProvider = TodoRepositoryProvider._();
+
+/// TodoRepository
+
+final class TodoRepositoryProvider
+    extends $FunctionalProvider<TodoRepository, TodoRepository, TodoRepository>
+    with $Provider<TodoRepository> {
+  /// TodoRepository
+  TodoRepositoryProvider._()
+    : super(
+        from: null,
+        argument: null,
+        retry: null,
+        name: r'todoRepositoryProvider',
+        isAutoDispose: false,
+        dependencies: null,
+        $allTransitiveDependencies: null,
+      );
+
+  @override
+  String debugGetCreateSourceHash() => _$todoRepositoryHash();
+
+  @$internal
+  @override
+  $ProviderElement<TodoRepository> $createElement($ProviderPointer pointer) =>
+      $ProviderElement(pointer);
+
+  @override
+  TodoRepository create(Ref ref) {
+    return todoRepository(ref);
+  }
+
+  /// {@macro riverpod.override_with_value}
+  Override overrideWithValue(TodoRepository value) {
+    return $ProviderOverride(
+      origin: this,
+      providerOverride: $SyncValueProvider<TodoRepository>(value),
+    );
+  }
+}
+
+String _$todoRepositoryHash() => r'107eccf7e6c1dc47e5a9b39af23cc23356f52db2';
+
 @ProviderFor(localDataService)
 final localDataServiceProvider = LocalDataServiceProvider._();
 
