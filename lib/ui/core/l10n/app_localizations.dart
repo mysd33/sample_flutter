@@ -103,6 +103,78 @@ abstract class AppLocalizations {
   /// **'Todo管理アプリ メニュー'**
   String get menu_title;
 
+  /// The title of the todo list screen
+  ///
+  /// In ja, this message translates to:
+  /// **'Todoリスト'**
+  String get todo_list_title;
+
+  /// The label for adding a todo
+  ///
+  /// In ja, this message translates to:
+  /// **'Todoを追加'**
+  String get todo_add;
+
+  /// The todo text field label
+  ///
+  /// In ja, this message translates to:
+  /// **'やること'**
+  String get todo_label;
+
+  /// The label for creating a todo
+  ///
+  /// In ja, this message translates to:
+  /// **'作成'**
+  String get todo_create;
+
+  /// The label for completing a todo
+  ///
+  /// In ja, this message translates to:
+  /// **'完了'**
+  String get todo_complete;
+
+  /// The label for deleting a todo
+  ///
+  /// In ja, this message translates to:
+  /// **'削除'**
+  String get todo_delete;
+
+  /// The error message when completing a todo fails
+  ///
+  /// In ja, this message translates to:
+  /// **'Todoを完了できませんでした。'**
+  String get todo_complete_error;
+
+  /// The error message when deleting a todo fails
+  ///
+  /// In ja, this message translates to:
+  /// **'Todoを削除できませんでした。'**
+  String get todo_delete_error;
+
+  /// The label for cancelling todo creation
+  ///
+  /// In ja, this message translates to:
+  /// **'キャンセル'**
+  String get todo_cancel;
+
+  /// The error message when loading todos fails
+  ///
+  /// In ja, this message translates to:
+  /// **'Todoリストを読み込めませんでした。'**
+  String get todo_load_error;
+
+  /// The error message when creating a todo fails
+  ///
+  /// In ja, this message translates to:
+  /// **'Todoを作成できませんでした。'**
+  String get todo_create_error;
+
+  /// The label for retrying an operation
+  ///
+  /// In ja, this message translates to:
+  /// **'再試行'**
+  String get todo_retry;
+
   /// The user ID
   ///
   /// In ja, this message translates to:

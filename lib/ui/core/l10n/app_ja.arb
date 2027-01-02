@@ -9,6 +9,54 @@
         "description": "The title of the menu screen",
         "type": "text"
     },
+    "todo_list_title": "Todoリスト",
+    "@todo_list_title": {
+        "description": "The title of the todo list screen"
+    },
+    "todo_add": "Todoを追加",
+    "@todo_add": {
+        "description": "The label for adding a todo"
+    },
+    "todo_label": "やること",
+    "@todo_label": {
+        "description": "The todo text field label"
+    },
+    "todo_create": "作成",
+    "@todo_create": {
+        "description": "The label for creating a todo"
+    },
+    "todo_complete": "完了",
+    "@todo_complete": {
+        "description": "The label for completing a todo"
+    },
+    "todo_delete": "削除",
+    "@todo_delete": {
+        "description": "The label for deleting a todo"
+    },
+    "todo_complete_error": "Todoを完了できませんでした。",
+    "@todo_complete_error": {
+        "description": "The error message when completing a todo fails"
+    },
+    "todo_delete_error": "Todoを削除できませんでした。",
+    "@todo_delete_error": {
+        "description": "The error message when deleting a todo fails"
+    },
+    "todo_cancel": "キャンセル",
+    "@todo_cancel": {
+        "description": "The label for cancelling todo creation"
+    },
+    "todo_load_error": "Todoリストを読み込めませんでした。",
+    "@todo_load_error": {
+        "description": "The error message when loading todos fails"
+    },
+    "todo_create_error": "Todoを作成できませんでした。",
+    "@todo_create_error": {
+        "description": "The error message when creating a todo fails"
+    },
+    "todo_retry": "再試行",
+    "@todo_retry": {
+        "description": "The label for retrying an operation"
+    },
     "userId": "ユーザID",
     "@userId": {
         "description": "The user ID",

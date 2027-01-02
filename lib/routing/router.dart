@@ -3,6 +3,7 @@ import 'package:sample_flutter/routing/routes.dart';
 import 'package:sample_flutter/ui/login/view_models/login_viewmodel.dart';
 import 'package:sample_flutter/ui/login/widgets/login_screen.dart';
 import 'package:sample_flutter/ui/login/widgets/menu_screen.dart';
+import 'package:sample_flutter/ui/todo/widgets/todo_screen.dart';
 
 /// go_routerの画面遷移定義
 GoRouter router() => GoRouter(
@@ -23,5 +24,6 @@ GoRouter router() => GoRouter(
         return MenuScreen();
       },
     ),
+    GoRoute(path: Routes.todo, builder: (context, state) => const TodoScreen()),
   ],
 );

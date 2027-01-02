@@ -59,6 +59,11 @@ abstract final class AppTheme {
     foregroundColor: AppColors.lightColorScheme.onPrimary,
   );
 
+  static final _floatingActionButtonTheme = FloatingActionButtonThemeData(
+    backgroundColor: AppColors.blue2,
+    foregroundColor: AppColors.lightColorScheme.onPrimary,
+  );
+
   static ThemeData lightTheme = ThemeData(
     brightness: Brightness.light,
     colorScheme: AppColors.lightColorScheme,
@@ -66,6 +71,7 @@ abstract final class AppTheme {
     inputDecorationTheme: _inputDecorationTheme,
     elevatedButtonTheme: _elevatedButtonTheme,
     appBarTheme: _appBarTheme,
+    floatingActionButtonTheme: _floatingActionButtonTheme,
     extensions: const [
       AppSpacing(
         pageMargin: EdgeInsets.only(left: 30, top: 100, right: 30, bottom: 50),
