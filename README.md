@@ -24,7 +24,7 @@
 
 | 画面名             | 説明                                                                                  | 画面イメージ                   |
 |--------------------|---------------------------------------------------------------------------------------|--------------------------------|
-| ログイン画面       | トップページの画面で、ユーザがログインするための画面。                                | TBD |
+| ログイン画面       | トップページの画面で、ユーザがログインするための画面。                                | [画面](docs/img/screen1.png) |
 | メニュー画面       | メニュー画面。ログインユーザのロールによって管理者メニューの表示有無が切り替わる。    | TBD |
 | Todo管理画面       | Todoリストの一覧表示、登録、完了、削除といった操作を実施できる画面。                  | TBD |
 | Todo一括登録画面   | Todoリストを記載したCSVファイルをアップロードし、非同期でTodoリストを登録できる画面。 | TBD |
@@ -201,6 +201,7 @@ fvm flutter pub get
         template-arb-file: app_en.arb
         output-localization-file: app_localizations.dart
         ```
+
     - [app_ja.arb](lib/ui/core/l10n/app_ja.arb)を作成し、日本語のローカライズメッセージを記述する。
 
     - 以下のコマンドを実行してコード生成する
@@ -226,24 +227,23 @@ fvm flutter pub add go_router
         - [Riverpod Generator](https://pub.dev/packages/riverpod_generator)
         - [Riverpod Lint](https://pub.dev/packages/riverpod_lint)
 
+```sh
+fvm flutter pub add flutter_riverpod
+fvm flutter pub add riverpod_annotation
+fvm flutter pub add dev:riverpod_generator
 
-    ```sh
-    fvm flutter pub add flutter_riverpod
-    fvm flutter pub add riverpod_annotation
-    fvm flutter pub add dev:riverpod_generator
+# build_runnerも必要なのでインストール
+fvm flutter pub add dev:build_runner
+```
 
-    # build_runnerも必要なのでインストール
-    fvm flutter pub add dev:build_runner
-    ```
+- Riverpod Generatorでコード生成を実行するときのコマンド
 
-    - コード生成を実行するときのコマンド
-
-    ```sh 
-    # 監視モードでコード生成を継続する
-    fvm dart run build_runner watch
-    # 1回だけコード生成を実行する場合は以下のコマンドを使用
-    fvm dart run build_runner build
-    ```
+```sh 
+# 監視モードでコード生成を継続する
+fvm dart run build_runner watch
+# 1回だけコード生成を実行する場合は以下のコマンドを使用
+fvm dart run build_runner build
+```
 
 
 - [http](https://pub.dev/packages/http)
